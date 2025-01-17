@@ -295,7 +295,7 @@ List all components you are using and a description of the role and functionalit
 
 <details>
 <summary>
-Content that must be included in this section
+:computer: Content that must be included in this section
 </summary>
 
 <bloquote>
@@ -321,7 +321,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:computer: *Do not need to write anything here. Implement your service*
+:pencil: *Do not need to write anything here. Implement your service*
 
 ---
 
