@@ -295,11 +295,12 @@ List all components you are using and a description of the role and functionalit
 
 <details>
 <summary>
-You must deploy the Wep API in environment similar to the one proposed in Exercise 3 and show that is working
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
+Content that must be included in this section
 </summary>
 
 <bloquote>
+You must deploy the Wep API in environment similar to the one proposed in Exercise 3 and show that is working
+&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 <strong>The code repository must contain: </strong>
 <ol>
 	<li>Scripts needed to setup the environment and deploy the web apit&nbsp;</li>
@@ -320,7 +321,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil2: *Do not need to write anything here. Implement your service*
+:computer: *Do not need to write anything here. Implement your service*
 
 ---
 
