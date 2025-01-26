@@ -190,7 +190,45 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+# Related Work  
+
+## **Trello API**  
+**Functionality**: Uses a board-card-list model for task management through its API. Features include creation/assigning of a card (task), due date, labels, comments, file uploads, and collaboration with a team through boards.  
+
+**API Type**: CRUD REST  
+**Justification**:  
+- Employs RESTful endpoints (e.g., `POST /cards`, `PUT /cards/{id}`) with default HTTP operations (GET, POST, PUT, DELETE).  
+- Doesn't use hypermedia (HATEOAS); endpoint discovery happens through static documentation.  
+
+**Example Client**:  
+- **Zapier** integrates Trello with applications such as Gmail. Example: creating a Trello card out of an email:  
+  `POST /cards` with payload: `{ "name": "Urgent Task", "due": "2023-12-10", "idList": "list_id" }`.
+
+---
+
+## **GitHub Issues API**  
+**Functionality**: Tracks software development project jobs (issues) with assignment, labels, milestones, comments, and filtering by issue state (`open`/`closed`).  
+
+**API Type**: Hypermedia-driven REST  
+**Justification**:  
+- Responses contain hypermedia links (e.g., `comments_url` in issue responses).  
+- Clients navigate dynamically through embedded links (HATEOAS compliance).  
+
+**Example Client**:  
+- **ZenHub** synchronizes with GitHub Issues for statistics. Example request:  
+  `GET /repos/{owner}/{repo}/issues` returns issues with `comments_url` links.  
+
+---
+
+## **Comparison to Our API**  
+| Feature               | Our API                | Trello API          | GitHub Issues API   |  
+|-----------------------|------------------------|---------------------|---------------------|  
+| **HTTP Methods**       | Full CRUD + PATCH      | CRUD                | CRUD + Hypermedia   |  
+| **Hypermedia**         | Yes (`_links` fields)  | No                  | Yes                 |  
+| **Real-Time Updates**  | WebSocket              | Webhooks            | Webhooks            |  
+| **Task Organization**  | Categories/Teams       | Boards/Lists        | Labels/Milestones   | 
+
+**Why Trello is Closest**: Trello's use of CRUD and its task-focussed model map onto our API, but extend it with hypermedia for discoverability and a built-in analytics service.
 
 ---
 
