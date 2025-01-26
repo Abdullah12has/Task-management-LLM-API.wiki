@@ -107,7 +107,48 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+# API Uses
+
+## Client: Task Manager Web Application  
+**Functionality:**  
+The web-based task manager enables users to create tasks, assign them to teams, set deadlines, categorize tasks, and collaborate through comments using a modern web interface.
+
+**How it uses the Web API:**  
+
+- **User Authentication & Profiles:**  
+  The web app uses the Web API to authenticate users and fetch profile data (e.g., `GET /users/{id}`), ensuring secure access to task management features.  
+
+- **Task Operations:**  
+  - **Creation/Deletion:** Users create tasks via `POST /tasks` and delete them with `DELETE /tasks/{id}`.  
+  - **Updates:** Task status (e.g., "completed") is updated using `PATCH /tasks/{id}`.  
+  - **Filtering:** Tasks are filtered by category or deadline using queries like `GET /tasks?category=Work`.  
+
+- **Team Collaboration:**  
+  - Teams are created with `POST /teams`, and tasks are assigned via `PUT /tasks/{id}/assign`.  
+  - Real-time updates for task assignments are enabled through WebSocket integration.  
+
+- **Hypermedia Navigation:**  
+  The app leverages `_links` fields in API responses (e.g., `"comments": "/tasks/1/comments"`) to dynamically load related resources like comments.  
+
+---
+
+## Service: Analytics & Reporting Engine  
+**Functionality:**  
+The backend service generates automated reports on task completion rates, team productivity, and deadline adherence while sending alerts for overdue tasks.  
+
+**How it uses the Web API:**  
+
+- **Data Aggregation:**  
+  Fetches task data nightly via `GET /tasks?status=overdue` and team metrics using `GET /teams`.  
+
+- **Report Generation:**  
+  Stores summarized reports (e.g., "Team A completed 90% of tasks") via `POST /reports`.  
+
+- **Notifications:**  
+  Triggers email/Slack alerts by combining task deadlines (`GET /tasks?deadline=today`) and team contact details (`GET /teams/{id}`).  
+
+- **Scalability:**  
+  Uses pagination (`GET /tasks?page=2`) and caching to handle large datasets efficiently.  
 
 
 
