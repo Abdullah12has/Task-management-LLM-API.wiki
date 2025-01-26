@@ -127,9 +127,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-# API Uses
-
-## Client: Task Manager Web Application  
+### 1. Client: Task Manager Web Application  
 **Functionality:**  
 The web application for managing tasks allows users to generate tasks, assign them to teams, assign deadlines, organize tasks by categories, and collaborate through comments using a web UI.
 
@@ -150,9 +148,7 @@ The web application for managing tasks allows users to generate tasks, assign th
 - **Hypermedia Navigation:**  
   The application takes advantage of `_links` values in API responses (e.g., `"comments": "/tasks/1/comments"`) for dynamically loading related resources such as comments.  
 
----
-
-## Service: Analytics & Reporting Engine  
+### 2. Service: Analytics & Reporting Engine  
 **Functionality:**  
 The backend service performs automated reporting for completion of tasks, productivity of teams, and compliance with deadlines and sending out warnings for overdue tasks.  
 
@@ -170,6 +166,7 @@ The backend service performs automated reporting for completion of tasks, produc
 - **Scalability:**  
   Employs pagination (`GET /tasks?page=2`) and caching to manage big data effectively.
 
+---
 
 
 ## Related work (Uswah & hassan)
@@ -188,11 +185,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-
-
-# Related Work  
-
-## **Trello API**  
+### **1. Trello API**  
 **Functionality**: Uses a board-card-list model for task management through its API. Features include creation/assigning of a card (task), due date, labels, comments, file uploads, and collaboration with a team through boards.  
 
 **API Type**: CRUD REST  
@@ -204,9 +197,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 - **Zapier** integrates Trello with applications such as Gmail. Example: creating a Trello card out of an email:  
   `POST /cards` with payload: `{ "name": "Urgent Task", "due": "2023-12-10", "idList": "list_id" }`.
 
----
-
-## **GitHub Issues API**  
+### **2. GitHub Issues API**  
 **Functionality**: Tracks software development project jobs (issues) with assignment, labels, milestones, comments, and filtering by issue state (`open`/`closed`).  
 
 **API Type**: Hypermedia-driven REST  
@@ -218,9 +209,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 - **ZenHub** synchronizes with GitHub Issues for statistics. Example request:  
   `GET /repos/{owner}/{repo}/issues` returns issues with `comments_url` links.  
 
----
-
-## **Comparison to Our API**  
+### **3. Comparison to Our API**  
 | Feature               | Our API                | Trello API          | GitHub Issues API   |  
 |-----------------------|------------------------|---------------------|---------------------|  
 | **HTTP Methods**       | Full CRUD + PATCH      | CRUD                | CRUD + Hypermedia   |  
