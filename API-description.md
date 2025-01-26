@@ -111,44 +111,44 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ## Client: Task Manager Web Application  
 **Functionality:**  
-The web-based task manager enables users to create tasks, assign them to teams, set deadlines, categorize tasks, and collaborate through comments using a modern web interface.
+The web application for managing tasks allows users to generate tasks, assign them to teams, assign deadlines, organize tasks by categories, and collaborate through comments using a web UI.
 
-**How it uses the Web API:**  
+**How it utilizes the Web API:**  
 
 - **User Authentication & Profiles:**  
-  The web app uses the Web API to authenticate users and fetch profile data (e.g., `GET /users/{id}`), ensuring secure access to task management features.  
+  The web application utilizes the Web API for authenticating users and retrieving profile information (e.g., `GET /users/{id}`), for secure access to task management operations.  
 
 - **Task Operations:**  
-  - **Creation/Deletion:** Users create tasks via `POST /tasks` and delete them with `DELETE /tasks/{id}`.  
-  - **Updates:** Task status (e.g., "completed") is updated using `PATCH /tasks/{id}`.  
-  - **Filtering:** Tasks are filtered by category or deadline using queries like `GET /tasks?category=Work`.  
+  - **Creation/Removal:** Users can create tasks through `POST /tasks` and delete them through `DELETE /tasks/{id}`.  
+  - **Modification:** Status of a task (e.g., "completed") is updated through `PATCH /tasks/{id}`.  
+  - **Filtering:** Filter tasks through categories or deadlines through queries such as `GET /tasks?category=Work`.  
 
 - **Team Collaboration:**  
-  - Teams are created with `POST /teams`, and tasks are assigned via `PUT /tasks/{id}/assign`.  
-  - Real-time updates for task assignments are enabled through WebSocket integration.  
+  - Teams are created with `POST /teams`, and assigning them to a task is through `PUT /tasks/{id}/assign`.  
+  - Real-time feedback for task assignments through WebSocket integration.  
 
 - **Hypermedia Navigation:**  
-  The app leverages `_links` fields in API responses (e.g., `"comments": "/tasks/1/comments"`) to dynamically load related resources like comments.  
+  The application takes advantage of `_links` values in API responses (e.g., `"comments": "/tasks/1/comments"`) for dynamically loading related resources such as comments.  
 
 ---
 
 ## Service: Analytics & Reporting Engine  
 **Functionality:**  
-The backend service generates automated reports on task completion rates, team productivity, and deadline adherence while sending alerts for overdue tasks.  
+The backend service performs automated reporting for completion of tasks, productivity of teams, and compliance with deadlines and sending out warnings for overdue tasks.  
 
-**How it uses the Web API:**  
+**How it utilizes the Web API:**  
 
-- **Data Aggregation:**  
-  Fetches task data nightly via `GET /tasks?status=overdue` and team metrics using `GET /teams`.  
+- **Data Gathering:**  
+  Retrieves task data nightly through `GET /tasks?status=overdue` and team statistics through `GET /teams`.  
 
-- **Report Generation:**  
-  Stores summarized reports (e.g., "Team A completed 90% of tasks") via `POST /reports`.  
+- **Report Creation:**  
+  Stores aggregated reports (e.g., "Team A completed 90% of tasks") through `POST /reports`.
 
 - **Notifications:**  
-  Triggers email/Slack alerts by combining task deadlines (`GET /tasks?deadline=today`) and team contact details (`GET /teams/{id}`).  
+  Triggers email/Slack notifications through combining task deadlines (`GET /tasks?deadline=today`) and contact information for teams (`GET /teams/{id`}.  
 
 - **Scalability:**  
-  Uses pagination (`GET /tasks?page=2`) and caching to handle large datasets efficiently.  
+  Employs pagination (`GET /tasks?page=2`) and caching to manage big data effectively.
 
 
 
