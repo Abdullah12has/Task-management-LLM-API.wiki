@@ -38,7 +38,7 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 ---
 
 # RESTful API description
-## Overview
+## Overview (Abdullah)
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -65,7 +65,7 @@ A really short version of an overview for the RESTful Web API could be:
 ---
 
 
-## Main concepts and relations
+## Main concepts and relations (usbah)
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -93,7 +93,7 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-## API uses
+## API uses (hassan)
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -111,7 +111,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 
 
-## Related work
+## Related work (usbah & hassan)
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -142,7 +142,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ---
 
 
-## Resources allocation
+## Resources allocation (abdullah)
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
