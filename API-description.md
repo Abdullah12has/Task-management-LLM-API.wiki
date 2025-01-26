@@ -65,7 +65,7 @@ A really short version of an overview for the RESTful Web API could be:
 ---
 
 
-## Main concepts and relations (usbah)
+## Main concepts and relations (Uswah)
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -111,7 +111,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 
 
-## Related work (usbah & hassan)
+## Related work (Uswah & hassan)
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
