@@ -127,7 +127,48 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+# API Uses
+
+## Client: Task Manager Web Application  
+**Functionality:**  
+The web application for managing tasks allows users to generate tasks, assign them to teams, assign deadlines, organize tasks by categories, and collaborate through comments using a web UI.
+
+**How it utilizes the Web API:**  
+
+- **User Authentication & Profiles:**  
+  The web application utilizes the Web API for authenticating users and retrieving profile information (e.g., `GET /users/{id}`), for secure access to task management operations.  
+
+- **Task Operations:**  
+  - **Creation/Removal:** Users can create tasks through `POST /tasks` and delete them through `DELETE /tasks/{id}`.  
+  - **Modification:** Status of a task (e.g., "completed") is updated through `PATCH /tasks/{id}`.  
+  - **Filtering:** Filter tasks through categories or deadlines through queries such as `GET /tasks?category=Work`.  
+
+- **Team Collaboration:**  
+  - Teams are created with `POST /teams`, and assigning them to a task is through `PUT /tasks/{id}/assign`.  
+  - Real-time feedback for task assignments through WebSocket integration.  
+
+- **Hypermedia Navigation:**  
+  The application takes advantage of `_links` values in API responses (e.g., `"comments": "/tasks/1/comments"`) for dynamically loading related resources such as comments.  
+
+---
+
+## Service: Analytics & Reporting Engine  
+**Functionality:**  
+The backend service performs automated reporting for completion of tasks, productivity of teams, and compliance with deadlines and sending out warnings for overdue tasks.  
+
+**How it utilizes the Web API:**  
+
+- **Data Gathering:**  
+  Retrieves task data nightly through `GET /tasks?status=overdue` and team statistics through `GET /teams`.  
+
+- **Report Creation:**  
+  Stores aggregated reports (e.g., "Team A completed 90% of tasks") through `POST /reports`.
+
+- **Notifications:**  
+  Triggers email/Slack notifications through combining task deadlines (`GET /tasks?deadline=today`) and contact information for teams (`GET /teams/{id`}.  
+
+- **Scalability:**  
+  Employs pagination (`GET /tasks?page=2`) and caching to manage big data effectively.
 
 
 
