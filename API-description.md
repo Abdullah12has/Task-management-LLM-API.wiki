@@ -246,11 +246,36 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ---
 
 
-## Resources allocation (abdullah)
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+# Resources Allocation
+
+| **Task**                                   | **Student**        | **Estimated Time** |
+|--------------------------------------------|--------------------|--------------------|
+| **Deliverable 1 - Project Plan**           |                    |                    |
+| Task 1: API Overview                       | Abdullah           | 2 hours           |
+| Task 2: Main Concepts and Relations Diagram| Uswah              | 3 hours           |
+| Task 3: API Uses                           | Hassan             | 4 hours           |
+| Task 4: Related Work                       | Mathéo             | 3 hours           |
+| Task 5: Review and Coordination            | All Students       | 2 hours           |
+| **Deliverable 2 - Database**               |                    |                    |
+| Task 6: Database Design and Main Entities  | Mathéo & Hassan    | 5 hours           |
+| Task 7: API Implementation - Database Integration | Abdullah & Uswah | 5 hours           |
+| Task 8: Review and Coordination            | All Students       | 5 hours           |
+| **Deliverable 3 - API Implementation**     |                    |                    |
+| Task 9: API Implementation - User Management | Abdullah          | 8 hours           |
+| Task 10: API Implementation - Project Handling | Uswah            | 7 hours           |
+| Task 11: API Implementation - Task Handling   | Mathéo             | 5 hours           |
+| Task 12: API Implementation - Real-time Updates | Hassan          | 5 hours           |
+| Task 13: API Implementation - LLM API Integration | Abdullah & Uswah | 5 hours         |
+| Task 14: Review and Coordination           | All Students       | 10 hours          |
+| **Deliverable 4 - API Documentation and Hypermedia** |               |                    |
+| Task 15: Documentation - User Guide        | Mathéo             | 7 hours           |
+| Task 16: Documentation - API Reference     | Hassan             | 6 hours           |
+| Task 17: Hypermedia Integration            | Abdullah & Uswah   | 2 hours           |
+| Task 18: Review and Coordination           | All Students       | 5 hours           |
+| **Deliverable 5 - API Use**                |                    |                    |
+| Task 19: API Integration in Web App        | Abdullah           | 12 hours          |
+| Task 20: API Integration in Backend Server | Uswah              | 12 hours          |
+| Task 21: Testing and Debugging             | Mathéo & Hassan    | 6 hours           |
+| Task 22: Review and Coordination           | All Students       | 5 hours           |
+| **Final Deliverable - Reflection and Feedback** |               |                    |
+| Task 23: Reflection and Feedback           | All Students       | 15 hours          |
