@@ -60,7 +60,27 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+<h3>Introduction to the API</h3>
+The Task Management Web API is designed to facilitate the creation, organization, and management of tasks in different projects. It serves as a key component in a larger productivity ecosystem (clickup, notion, jira etc.), enabling users and teams to collaborate effectively, track progress, and meet deadlines. In addition to standard task management features, this API offers an advanced endpoint powered by a large language model (LLM) that takes in all the information about the project and then breaks the project down into executable tasks. This API can be used by different organizations when they are collaborating with each other and are using completely differnt systems and environments, this API can be used to bridge the two collaborating organizations by keep all of their joint projects, tasks, users in the form of an API which can be consumed by each of the organizations in their own way natively in their ecosystem. For example if one organization uses Clickup for project management and the other organization uses Jira, they can both stay on their ecosystem and use this API to keep the work in sync, and the LLM endpoint can be very useful when first migrating to the API or starting a new project, it will automatically break it down for you.
+
+<h4>Core Functionalities </h4>
+
+### Task Management:
+Create, edit, and delete tasks.
+Assign tasks to users or teams.
+Set deadlines, priorities, and categories for tasks.
+Mark tasks as complete or in-progress.
+
+### Project Management:
+Group related tasks into projects.
+Track the overall progress of projects.
+Task Collaboration:
+
+### Task Breakdown Using LLM:
+Input a high-level project description.
+Use an LLM-powered agent to analyze the project and generate a list of smaller, actionable tasks.
+Output includes task details like estimated time, priority, and dependencies.
+
 
 ---
 
