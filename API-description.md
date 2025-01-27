@@ -128,38 +128,38 @@ This section is important because it outlines the concepts that you will later i
 Main Concepts
 ### 1.	User:
 Represents an individual using the system.
-** Attributes **
+**Attributes:**
 User ID, name, email, role (e.g., team member or admin).
-** Relations **
+**Relations:**
 - Can create and assign tasks.
 - Can belong to one or more teams.
 ### 2.	Task:
 Represents a unit of work to be done.
-** Attributes **
+**Attributes:**
 Task ID, title, description, status (e.g., pending, in-progress, completed), priority, deadline.
-** Relations **
-	Belongs to a project.
-	Assigned to one user only.
+**Relations:**
+- Belongs to a project.
+- Assigned to one user only.
 ### 3.	Team:
 Represents a group of users working collaboratively.
-** Attributes **
+**Attributes:**
 Team ID, name, description, members.
-** Relations **
-	Can own multiple projects.
-	Can collaborate on tasks.
+**Relations:**
+- Can own multiple projects.
+- Can collaborate on tasks.
 ### 4.	Project:
 Represents a collection of tasks grouped by a specific goal or objective.
-** Attributes **
+**Attributes:**
 Project ID, name, description, creation date, due date.
-** Relations **
-	Contains multiple tasks.
-	Associated with a specific team.
+**Relations:**
+- Contains multiple tasks.
+- Associated with a specific team.
 ### 5.	Category:
 Represents a classification for tasks to help in organization (e.g., "Bug Fixes," "Features").
-** Attributes **
+**Attributes:**
 Category ID, name.
-** Relations **
-	Assigned to one or more projects.
+**Relations:**
+- Assigned to one or more projects.
 
 
 ---
