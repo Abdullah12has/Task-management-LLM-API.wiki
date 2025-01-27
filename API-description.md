@@ -125,7 +125,7 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-Main Concepts
+### Main Concepts
 ### 1.	User:
 Represents an individual using the system.
 
@@ -157,7 +157,7 @@ Represents a group of users working collaboratively.
 Represents a collection of tasks grouped by a specific goal or objective.
 
 **Attributes:**
--Project ID, name, description, creation date, due date.
+- Project ID, name, description, creation date, due date.
 
 **Relations:**
 - Contains multiple tasks.
@@ -171,7 +171,8 @@ Represents a classification for tasks to help in organization (e.g., "Bug Fixes,
 **Relations:**
 - Assigned to one or more projects.
 
-## Diagram that shows the relationship among concepts:
+## Diagram that shows the relationship among concepts
+![Relationship Diagram](https://unioulu-my.sharepoint.com/:i:/g/personal/ubatool24_student_oulu_fi/Ec34EFnYybRLt9_H44SXkIMB9EGAF9ztiIvuZs064O0Sjg?e=UOrlNy)
 
 ---
 
