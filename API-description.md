@@ -172,7 +172,7 @@ Represents a classification for tasks to help in organization (e.g., "Bug Fixes,
 - Assigned to one or more projects.
 
 ## Diagram that shows the relationship among concepts
-![Relationship Diagram](https://unioulu-my.sharepoint.com/:i:/g/personal/ubatool24_student_oulu_fi/Ec34EFnYybRLt9_H44SXkIMB9EGAF9ztiIvuZs064O0Sjg?e=UOrlNy)
+![Relationship-Diagram.png](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/Relationship-Diagram.png)
 
 ---
 
