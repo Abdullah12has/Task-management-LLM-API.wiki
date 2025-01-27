@@ -139,7 +139,7 @@ Represents an individual using the system.
 Represents a unit of work to be done.
 
 **Attributes:**
-Task ID, title, description, status (e.g., pending, in-progress, completed), priority, deadline.
+- Task ID, title, description, status (e.g., pending, in-progress, completed), priority, deadline.
 
 **Relations:**
 - Belongs to a project.
