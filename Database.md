@@ -77,16 +77,150 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+# Database Design
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+## Database Models
+
+### User Model
+Represents an individual user in the system.
+
+| Name           | Type         | Restrictions            | Description                 | Characteristics  | Links |
+|--------------|-------------|------------------------|-----------------------------|-----------------|-------|
+| user_id      | UUID        | Primary Key            | Unique user identifier      | Auto-generated  |       |
+| username     | String(50)  | Unique, Not Null       | User's display name         |                 |       |
+| email        | String(120) | Unique, Not Null       | User's contact email        |                 |       |
+| password_hash | String(128) | Not Null              | Hashed password            |                 |       |
+| role         | Enum        | 'member' or 'admin'   | User's permission level     | Default: 'member' |       |
+| created_at   | DateTime    |                        | Account creation timestamp  | Auto-set on creation |       |
+| last_login   | DateTime    |                        | Last login timestamp        |                 |       |
+
+---
+
+### Team Model
+Represents a group of users working together.
+
+| Name        | Type        | Restrictions     | Description                | Characteristics  | Links |
+|------------|------------|-----------------|----------------------------|-----------------|-------|
+| team_id    | UUID       | Primary Key      | Unique team identifier     | Auto-generated  |       |
+| name       | String(100) | Not Null        | Team display name          |                 |       |
+| description | Text      |                 | Team purpose description   |                 |       |
+| created_at | DateTime   |                 | Team creation timestamp    | Auto-set on creation |       |
+| lead_id    | UUID       |                 | Team leader reference      | Foreign Key (User.user_id) | ON DELETE: SET NULL |
+
+---
+
+### Project Model
+Represents a collection of tasks with a common goal.
+
+| Name        | Type        | Restrictions                  | Description                   | Characteristics  | Links |
+|------------|------------|------------------------------|-------------------------------|-----------------|-------|
+| project_id | UUID       | Primary Key                  | Unique project identifier     | Auto-generated  |       |
+| title      | String(200) | Not Null                     | Project title                 |                 |       |
+| description | Text      |                               | Detailed project description |                 |       |
+| status     | Enum       | 'planning', 'active', 'completed' | Current project phase    | Default: 'planning' |       |
+| deadline   | DateTime   |                               | Project completion deadline  |                 |       |
+| team_id    | UUID       | Not Null                      | Owning team reference        | Foreign Key (Team.team_id) | ON DELETE: CASCADE |
+| category_id | UUID      |                               | Project category reference   | Foreign Key (Category.category_id) | ON DELETE: SET NULL |
+
+---
+
+### Task Model
+Represents an individual work unit within a project.
+
+| Name        | Type        | Restrictions               | Description                  | Characteristics  | Links |
+|------------|------------|---------------------------|------------------------------|-----------------|-------|
+| task_id    | UUID       | Primary Key               | Unique task identifier       | Auto-generated  |       |
+| title      | String(150) | Not Null                  | Task title                   |                 |       |
+| description | Text      |                           | Detailed task description   |                 |       |
+| status     | Enum       | 'pending', 'active', 'completed' | Task progress state  | Default: 'pending' |       |
+| priority   | Integer    | 1-5                        | Urgency level (1=low, 5=critical) | Default: 3 |       |
+| deadline   | DateTime   |                           | Task completion deadline    |                 |       |
+| project_id | UUID       | Not Null                   | Parent project reference    | Foreign Key (Project.project_id) | ON DELETE: CASCADE |
+| assignee_id | UUID      |                            | Assigned user reference     | Foreign Key (User.user_id) | ON DELETE: SET NULL |
+
+---
+
+### Category Model
+Represents task/project classification groups.
+
+| Name       | Type       | Restrictions   | Description                 | Characteristics  | Links |
+|-----------|-----------|---------------|-----------------------------|-----------------|-------|
+| category_id | UUID     | Primary Key   | Unique category identifier  | Auto-generated  |       |
+| name      | String(50) | Unique, Not Null | Category name             |                 |       |
+| color     | String(7) |               | Hex color code for UI display | Default: #64748b |       |
+
+---
+
+### Team Membership Model (Junction Table)
+Manages many-to-many relationship between Users and Teams.
+
+| Name         | Type  | Restrictions | Description          | Characteristics  | Links |
+|-------------|------|-------------|----------------------|-----------------|-------|
+| membership_id | UUID | Primary Key | Unique membership identifier | Auto-generated |       |
+| user_id     | UUID | Not Null    | Member user reference | Foreign Key (User.user_id) | ON DELETE: CASCADE |
+| team_id     | UUID | Not Null    | Team reference       | Foreign Key (Team.team_id) | ON DELETE: CASCADE |
+| role        | Enum | 'member' or 'admin' | Team-specific role | Default: 'member' |       |
+
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
+
+```mermaid
+erDiagram
+    USER {
+        uuid user_id PK
+        string username "Unique, Not Null"
+        string email "Unique, Not Null"
+        string password_hash "Not Null"
+        string role "Default: 'member'"
+        datetime created_at "Auto-set on creation"
+        datetime last_login
+    }
+    TEAM {
+        uuid team_id PK
+        string name "Not Null"
+        string description
+        datetime created_at "Auto-set on creation"
+        uuid lead_id FK
+    }
+    PROJECT {
+        uuid project_id PK
+        string title "Not Null"
+        string description
+        string status "Default: 'planning'"
+        datetime deadline
+        uuid team_id FK
+        uuid category_id FK
+    }
+    TASK {
+        uuid task_id PK
+        string title "Not Null"
+        string description
+        string status "Default: 'pending'"
+        int priority "1-5, Default: 3"
+        datetime deadline
+        uuid project_id FK
+        uuid assignee_id FK
+    }
+    CATEGORY {
+        uuid category_id PK
+        string name "Unique, Not Null"
+        string color "Default: #64748b"
+    }
+    TEAM_MEMBERSHIP {
+        uuid membership_id PK
+        uuid user_id FK
+        uuid team_id FK
+        string role "Default: 'member'"
+    }
+
+    USER ||--o{ TEAM : "leads"
+    TEAM ||--o{ PROJECT : "owns"
+    PROJECT ||--o{ TASK : "contains"
+    CATEGORY ||--o{ PROJECT : "categorizes"
+    USER ||--o{ TASK : "assigned to"
+    USER ||--o{ TEAM_MEMBERSHIP : "joins"
+    TEAM ||--o{ TEAM_MEMBERSHIP : "has members"
+```
 
 ---
 
@@ -140,3 +274,9 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |||| 
 |||| 
 |||| 
+
+
+
+
+
+
