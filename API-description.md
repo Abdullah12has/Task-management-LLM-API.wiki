@@ -38,7 +38,7 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 ---
 
 # RESTful API description
-## Overview (Abdullah)
+## Overview
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -83,8 +83,7 @@ Output includes task details like estimated time, priority, and dependencies.
 
 
 #### Technologies Used
-Express.js:
-Provides a robust backend framework, ensuring a modular and scalable system.
+Flask: A minimal yet powerful Python web framework for building scalable APIs, offering built-in routing and middleware support.
 
 React.js:
 React is a really famous framework for build responsive web applications and would be a good choice to built the frontend. Along with TailwindCSS which is a popular styling library. 
@@ -101,7 +100,7 @@ Enable real-time task updates and push notifications.
 ---
 
 
-## Main concepts and relations (Uswah)
+## Main concepts and relations
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -176,7 +175,7 @@ Represents a classification for tasks to help in organization (e.g., "Bug Fixes,
 
 ---
 
-## API uses (hassan)
+## API uses
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -232,7 +231,7 @@ The backend service performs automated reporting for completion of tasks, produc
 ---
 
 
-## Related work (Uswah & hassan)
+## Related work
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
