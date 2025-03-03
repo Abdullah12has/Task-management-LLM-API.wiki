@@ -54,11 +54,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+| Resource Name       | Resource URL              | Description                          | Supported Methods | Implemented |
+|---------------------|---------------------------|--------------------------------------|-------------------|-------------|
+| Task Collection     | `/tasks`                  | Manage tasks (CRUD)                  | POST, GET         | Yes         |
+| Single Task         | `/tasks/<uuid:task_id>`   | Manage individual task               | GET, PUT, DELETE  | Yes         |
+| Project Collection  | `/projects`               | Create projects                      | POST              | Yes         |
+| Team Collection     | `/teams`                  | Manage teams (CRUD)                  | POST, GET         | Yes         |
+| Single Team         | `/teams/<uuid:team_id>`   | Manage individual team               | GET, PUT, DELETE  | Yes         |
+| Team Memberships    | `/teams/<uuid:team_id>/members` | Manage team members              | POST, PUT, DELETE | Yes         |
 
+---
 ---
 
 ## Basic implementation
@@ -151,7 +156,26 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+### Addressability
+All resources have unique URIs:
+
+- `/tasks/<uuid>`
+- `/teams/<uuid>`
+
+**Example:**  
+`GET /tasks/550e8400-e29b-41d4-a716-446655440000` retrieves a specific task.
+
+### Uniform Interface
+
+- **POST**: Create resources (`/tasks`, `/teams`)
+- **GET**: Retrieve resources (`/tasks?status=pending`)
+- **PUT**: Full updates (`/tasks/<uuid>`)
+- **DELETE**: Remove resources
+
+### Statelessness
+- No server-side session storage  
+- All state managed via database  
+- **JWT tokens** 
 
 ---
 
@@ -180,8 +204,12 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
 
+#### UUID Validation in Routes
+
+```python
+@task_bp.route('/tasks/<uuid:task_id>')
+```
 ---
 
 ### Schema Validation
