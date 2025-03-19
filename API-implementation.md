@@ -53,17 +53,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
-
-| Resource Name       | Resource URL              | Description                          | Supported Methods | Implemented |
-|---------------------|---------------------------|--------------------------------------|-------------------|-------------|
-| Task Collection     | `/tasks`                  | Manage tasks (CRUD)                  | POST, GET         | Yes         |
-| Single Task         | `/tasks/<uuid:task_id>`   | Manage individual task               | GET, PUT, DELETE  | Yes         |
-| Project Collection  | `/projects`               | Create projects                      | POST              | Yes         |
-| Team Collection     | `/teams`                  | Manage teams (CRUD)                  | POST, GET         | Yes         |
-| Single Team         | `/teams/<uuid:team_id>`   | Manage individual team               | GET, PUT, DELETE  | Yes         |
-| Team Memberships    | `/teams/<uuid:team_id>/members` | Manage team members              | POST, PUT, DELETE | Yes         |
-
----
 ---
 
 ## Basic implementation
@@ -207,9 +196,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 #### UUID Validation in Routes
 
-```python
-@task_bp.route('/tasks/<uuid:task_id>')
-```
+
 ---
 
 ### Schema Validation
