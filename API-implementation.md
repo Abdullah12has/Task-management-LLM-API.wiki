@@ -144,28 +144,6 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 </details>
 
 ---
-
-### Addressability
-All resources have unique URIs:
-
-- `/tasks/<uuid>`
-- `/teams/<uuid>`
-
-**Example:**  
-`GET /tasks/550e8400-e29b-41d4-a716-446655440000` retrieves a specific task.
-
-### Uniform Interface
-
-- **POST**: Create resources (`/tasks`, `/teams`)
-- **GET**: Retrieve resources (`/tasks?status=pending`)
-- **PUT**: Full updates (`/tasks/<uuid>`)
-- **DELETE**: Remove resources
-
-### Statelessness
-- No server-side session storage  
-- All state managed via database  
-- **JWT tokens** 
-
 ---
 
 ## Extras
