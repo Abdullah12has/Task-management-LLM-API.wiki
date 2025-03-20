@@ -53,8 +53,22 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
+
+| Resource Name       | Resource URL                   | Description                          | Supported Methods      | Implemented |
+|---------------------|--------------------------------|--------------------------------------|------------------------|-------------|
+| Users               | `/users`                       | Manage users                         | POST                   | Yes         |
+| Single User         | `/users/<uuid:user_id>`        | Manage specific user                 | GET, PUT, DELETE       | Yes         |
+| Task Collection     | `/tasks`                       | Manage tasks                         | POST, GET              | Yes         |
+| Single Task         | `/tasks/<uuid:task_id>`        | Manage individual task               | PUT, DELETE            | Yes         |
+| Project Collection  | `/projects`                    | Create projects                      | POST                   | Yes         |
+| Single Project      | `/projects/<uuid:project_id>`  | Manage specific project              | GET, PUT, DELETE       | Yes         |
+| Team Collection     | `/teams`                       | Manage teams                         | POST                   | Yes         |
+| Single Team         | `/teams/<uuid:team_id>`        | Manage individual team               | GET, PUT, DELETE       | Yes         |
+| Team Memberships    | `/teams/<uuid:team_id>/members`| Manage team members                  | GET, POST, PUT, DELETE | Yes         |
+
 ---
 ---
+
 ## Basic implementation
 <details>
 <summary>
@@ -144,6 +158,50 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 </details>
 
 ---
+
+### Addressability
+Our API follows the Addressability principle by ensuring that each resource has a unique and well-defined URI. For example
+
+- /users is dedicated to users resources
+- /tasks is dedicated to tasks resources
+- /projects is dedicated to projects resources
+- /teams is dedicated to teams resources
+
+This structure allows clients to easily interact with specific entities.
+
+### Uniform Interface
+We maintain a Uniform Interface by providing a standardized way to interact with resources using HTTP methods:
+
+- POST: Used to create new resources (e.g., POST /users, POST /tasks).
+- GET: Retrieves existing resources (e.g., GET /tasks, GET /users/<uuid:user_id>).
+- PUT: Updates an existing resource (e.g., PUT /tasks/<uuid:task_id>).
+- DELETE: Removes a resource (e.g., DELETE /teams/<uuid:team_id>, DELETE /projects/<uuid:project_id>).
+
+Additionally, our API follows best practices:
+
+- **Resource-Based URIs**: Each URI represents a resource rather than an action  
+  _Example:_ `/tasks/<uuid:task_id>` instead of `/updateTask`
+
+- **Consistent HTTP Status Codes**:
+  - `200 OK` - Successful operations
+  - `201 Created` - A new resource was successfully created
+  - `400 Bad Request` - Invalid inputs
+  - `404 Not Found` - Resource does not exist
+
+### Statelessness
+Our API is **stateless**, meaning each request contains all the necessary information for processing. This is achieved by:
+
+- **No Server-Side Sessions**:  
+  The server does not store client session data; instead, each request includes authentication details.
+
+- **Client-Managed State**:  
+  Clients handle authentication using **JWT tokens**, which are sent with each request for verification.
+
+- **Scalability & Simplicity**:  
+  Since no session data is stored, the API remains scalable and efficient, allowing multiple servers to handle requests without dependency on previous interactions.
+
+This design ensures a **reliable, consistent, and scalable RESTful API**.
+
 ---
 
 ## Extras
@@ -169,12 +227,12 @@ Write a short rationale of how URL converters are used, including your thoughts 
 </bloquote>
 </details>
 
----
+In our application, URL converters are used for specific parameters in the route definitions to ensure proper data types are passed and handled correctly. For example,
 
+- team_id: The team_id parameter is specified as <uuid:team_id> in the route definition, meaning Flask will automatically convert the value from the URL into a UUID object.
+- user_id: Similarly, the user_id parameter is specified as <uuid:user_id>, and Flask will convert the string from the URL into a UUID object.
 
-#### UUID Validation in Routes
-
-
+URL converters are useful for automatically converting URL parameters into the appropriate data types. In the above case, using the uuid converter ensures that the team_id and user_id parameters are always treated as UUID objects. This reduces the need for manual type conversion in the route functions and ensures that invalid formats are caught before reaching the code logic.
 ---
 
 ### Schema Validation
@@ -190,8 +248,13 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+Schema validation is used in our application to ensure that incoming data matches the expected format before it is processed. Specifically, the validate_json decorator is applied to certain routes, ensuring that the incoming request data conforms to predefined JSON schemas. For example,
 
+- create_team: The TEAM_SCHEMA is used to validate the request body before creating a new team.
+- update_team: The TEAM_SCHEMA is used again to validate the data when updating a team.
+- add_team_member: The TEAM_MEMBERSHIP_SCHEMA is used to validate the request body before adding a new team member.
+
+Using schema validation ensures that incoming data is structured correctly and meets the expected requirements. 
 ---
 
 ### Caching
@@ -207,7 +270,12 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+Caching is used in our application to store the results of specific routes for a set period of time. This helps reduce the load on the server by avoiding repeated database queries for the same data within a short time. For example,
+
+- GET /teams/<uuid:team_id>: This endpoint uses the @cache.cached(timeout=60) decorator to cache the response for 60 seconds.
+- GET /teams/<uuid:team_id>/members: This endpoint also uses the same caching strategy with a 60-second cache timeout.
+
+Caching improves performance by reducing redundant database queries and speeding up response times for frequently accessed data.
 
 ---
 
@@ -224,7 +292,9 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+Authentication is used in our application. The @jwt_required() decorator is applied to multiple routes. This ensures that only users with a valid JWT (JSON Web Token) can access those endpoints. The JWT is checked for each request to verify the user's identity.
+
+JWTs allow the server to authenticate requests without needing to store session data. Each request is self-contained, with the user's identity embedded in the token.
 
 ---
 
@@ -243,5 +313,6 @@ Explain your authentication scheme here. Describe the authentication requirement
 |||| 
 |||| 
 |||| 
+
 
 
