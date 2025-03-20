@@ -311,12 +311,8 @@ JWTs allow the server to authenticate requests without needing to store session 
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-
-
-
+|**Task**                             | **Student**                           |**Estimated time**|
+|-------------------------------------|---------------------------------------|------------------|
+| API and testing for users, tasks    | Muhammad Hassan Sohail, Uswah batool  |12 hours          |
+| API and testing for teams, projects | Syed Abdullah Hassan, Mathéo Morin    |14 hours          |
+| Documentation                       | All                                   |8 hours           |
