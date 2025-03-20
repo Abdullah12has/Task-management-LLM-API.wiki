@@ -227,12 +227,15 @@ Write a short rationale of how URL converters are used, including your thoughts 
 </bloquote>
 </details>
 
+---
+
 In our application, URL converters are used for specific parameters in the route definitions to ensure proper data types are passed and handled correctly. For example,
 
 - team_id: The team_id parameter is specified as <uuid:team_id> in the route definition, meaning Flask will automatically convert the value from the URL into a UUID object.
 - user_id: Similarly, the user_id parameter is specified as <uuid:user_id>, and Flask will convert the string from the URL into a UUID object.
 
 URL converters are useful for automatically converting URL parameters into the appropriate data types. In the above case, using the uuid converter ensures that the team_id and user_id parameters are always treated as UUID objects. This reduces the need for manual type conversion in the route functions and ensures that invalid formats are caught before reaching the code logic.
+
 ---
 
 ### Schema Validation
@@ -255,6 +258,7 @@ Schema validation is used in our application to ensure that incoming data matche
 - add_team_member: The TEAM_MEMBERSHIP_SCHEMA is used to validate the request body before adding a new team member.
 
 Using schema validation ensures that incoming data is structured correctly and meets the expected requirements. 
+
 ---
 
 ### Caching
