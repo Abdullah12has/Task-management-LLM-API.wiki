@@ -64,7 +64,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Single Project      | `/projects/<uuid:project_id>`  | Manage specific project              | GET, PUT, DELETE       | Yes         |
 | Team Collection     | `/teams`                       | Manage teams                         | POST                   | Yes         |
 | Single Team         | `/teams/<uuid:team_id>`        | Manage individual team               | GET, PUT, DELETE       | Yes         |
-| Team Memberships    | `/teams/<uuid:team_id>/members/<uuid:user_id>`| Manage team members                  | POST, PUT, DELETE | Yes         |
+| Team Memberships    | `/teams/<uuid:team_id>/members`| Add and retrieve members of a team                 | POST, GET | Yes         |
+| Team Memberships    | `/teams/<uuid:team_id>/members/<uuid:user_id>`| Update and delete members of a team        | PUT, DELETE | Yes         |
 
 ---
 ---
