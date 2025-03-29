@@ -310,9 +310,17 @@ JWTs allow the server to authenticate requests without needing to store session 
 
 ---
 
-## Resources allocation
-|**Task**                             | **Student**                           |**Estimated time**|
-|-------------------------------------|---------------------------------------|------------------|
-| API and testing for users, tasks    | Muhammad Hassan Sohail, Uswah batool  |12 hours          |
-| API and testing for teams, projects | Syed Abdullah Hassan, Mathéo Morin    |14 hours          |
-| Documentation                       | All                                   |8 hours           |
+## Resource Allocation
+
+| **Task**                                                        | **Student**               | **Estimated Time** |
+|-----------------------------------------------------------------|---------------------------|--------------------|
+| Implementation (Authentication, Caching, Team Routes, User Routes, Schemas, Schema Validation, Model Modifications) | Muhammad Hassan Sohail     | 6 hours            |
+| Tests (Configuration Tests, Authentication Tests, User Route Tests, Task Route Modification Tests) | Syed Abdullah Hassan      | 4 hours            |
+| Routes (Task Route) + Tests (Task Route Tests)                  | Matheo                    | 2 hours            |
+| Code Review + Documentation (Complete)                          | Uswah                     | 4 hours
+
+
+
+|**Fixes from deliverable 2**                      | **Student**                           |**Estimated time**|
+|--------------------------------------------------|---------------------------------------|------------------|
+| Worked on on_delete behavior for all foreign keys| Matheo                                |2 hours           |
