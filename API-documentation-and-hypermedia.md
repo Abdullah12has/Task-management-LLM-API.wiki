@@ -178,22 +178,25 @@ For all resources you must cover:
 
 
 :pencil2: <em>Put the link to your API documentation here</em>
-
-
 ---
+You can access the API documentation via this link:
+
+```bash
+http://localhost:5000/apidocs/
+```
 
 ## Use of AI
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: After writing the response codes for one route, we used Claude AI to replicate these codes for the remaining routes.
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
+|Swagger documentation (users, authentication, teams, projects, tasks and category.)|Muhammad Hassan Sohail|4 hours| 
+|Reviewed and Tested all the documentation + Swagger documentation (team members)|Uswah Batool|4 hours| 
 |||| 
 |||| 
