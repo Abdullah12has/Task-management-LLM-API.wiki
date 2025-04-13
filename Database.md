@@ -269,12 +269,8 @@ erDiagram
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
-
+|Database Design|Muhammad Hassan Sohail & Uswah Batool|6 hours| 
+|Database Implementation|Mathéo Morin & Syed Abdullah Hassan| 6 hours| 
 
 
 
