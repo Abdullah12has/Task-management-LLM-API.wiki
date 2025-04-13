@@ -56,11 +56,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 | Resource Name       | Resource URL                   | Description                          | Supported Methods      | Implemented |
 |---------------------|--------------------------------|--------------------------------------|------------------------|-------------|
-| Users               | `/users`                       | Manage users                         | POST                   | Yes         |
+| Users               | `/users`                       | Manage users                         | GET, POST              | Yes         |
 | Single User         | `/users/<uuid:user_id>`        | Manage specific user                 | GET, PUT, DELETE       | Yes         |
-| Task Collection     | `/tasks`                       | Manage tasks                         | POST, GET              | Yes         |
-| Single Task         | `/tasks/<uuid:task_id>`        | Manage individual task               | PUT, DELETE            | Yes         |
-| Project Collection  | `/projects`                    | Create projects                      | POST                   | Yes         |
+| Task Collection     | `/tasks`                       | Manage tasks                         | GET, POST              | Yes         |
+| Single Task         | `/tasks/<uuid:task_id>`        | Manage individual task               | GET, PUT, DELETE       | Yes         |
+| Project Collection  | `/projects`                    | Manage projects                      | GET, POST              | Yes         |
 | Single Project      | `/projects/<uuid:project_id>`  | Manage specific project              | GET, PUT, DELETE       | Yes         |
 | Team Collection     | `/teams`                       | Manage teams                         | POST                   | Yes         |
 | Single Team         | `/teams/<uuid:team_id>`        | Manage individual team               | GET, PUT, DELETE       | Yes         |
@@ -318,7 +318,7 @@ JWTs allow the server to authenticate requests without needing to store session 
 | Implementation (Authentication, Caching, Team Routes, User Routes, Schemas, Schema Validation, Model Modifications) | Muhammad Hassan Sohail     | 6 hours            |
 | Tests (Configuration Tests, Authentication Tests, User Route Tests, Task Route Modification Tests) | Syed Abdullah Hassan      | 4 hours            |
 | Routes (Task Route) + Tests (Task Route Tests)                  | Matheo                    | 2 hours            |
-| Code Review + Documentation (Complete)                          | Uswah                     | 4 hours
+| Code Review and Fixes, + Documentation (Complete)               | Uswah                     | 4 hours
 
 
 
