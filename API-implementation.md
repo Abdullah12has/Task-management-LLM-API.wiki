@@ -62,7 +62,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Single Task         | `/tasks/<uuid:task_id>`        | Manage individual task               | GET, PUT, DELETE       | Yes         |
 | Project Collection  | `/projects`                    | Manage projects                      | GET, POST              | Yes         |
 | Single Project      | `/projects/<uuid:project_id>`  | Manage specific project              | GET, PUT, DELETE       | Yes         |
-| Team Collection     | `/teams`                       | Manage teams                         | POST                   | Yes         |
+| Team Collection     | `/teams`                       | Manage teams                         | GET, POST              | Yes         |
 | Single Team         | `/teams/<uuid:team_id>`        | Manage individual team               | GET, PUT, DELETE       | Yes         |
 | Team Memberships    | `/teams/<uuid:team_id>/members`| Add and retrieve members of a team                 | POST, GET | Yes         |
 | Team Memberships    | `/teams/<uuid:team_id>/members/<uuid:user_id>`| Update and delete members of a team        | PUT, DELETE | Yes         |
@@ -297,7 +297,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-Authentication is used in our application. The @jwt_required() decorator is applied to multiple routes. This ensures that only users with a valid JWT (JSON Web Token) can access those endpoints. The JWT is checked for each request to verify the user's identity.
+Authentication is used in our application. The @jwt_required() decorator is applied to multiple routes. This ensured that only users with a valid JWT (JSON Web Token) can access those endpoints. The JWT is checked for each request to verify the user's identity.
 
 JWTs allow the server to authenticate requests without needing to store session data. Each request is self-contained, with the user's identity embedded in the token.
 
@@ -307,7 +307,7 @@ JWTs allow the server to authenticate requests without needing to store session 
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: We used ChatGPT to enhance sentence structure and readability of the documentation.
 
 ---
 
@@ -318,7 +318,7 @@ JWTs allow the server to authenticate requests without needing to store session 
 | Implementation (Authentication, Caching, Team Routes, User Routes, Schemas, Schema Validation, Model Modifications) | Muhammad Hassan Sohail     | 6 hours            |
 | Tests (Configuration Tests, Authentication Tests, User Route Tests, Task Route Modification Tests) | Syed Abdullah Hassan      | 4 hours            |
 | Routes (Task Route) + Tests (Task Route Tests)                  | Matheo                    | 2 hours            |
-| Code Review and Fixes, + Documentation (Complete)               | Uswah                     | 4 hours
+| Code Review and Fixes + Documentation                           | Uswah Batool              | 4 hours
 
 
 
