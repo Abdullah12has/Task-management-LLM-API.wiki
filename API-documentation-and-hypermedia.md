@@ -186,7 +186,52 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+
+
+
+The application/json media type was selected for our Flask web API project due to its simplicity, wide support, and alignment with RESTful API design principles. 
+
+
+For our hypermedia api, JSON enabled us to embed links directly in responses (via the _links ) without requiring HAL or JSON-LD, making it a natural fit for implementing HATEOAS principles.
+
+Custom Link Relations
+We implements several custom link relations that aren't part of the IANA standard registry. These, however show  specific relationships and actions in our project:
+
+update: Update was used across almost all resources (projects, teams, tasks, users, team members) to indicate where a resource can be modified via PUT requests (perhaps we could have used edit here but update reflects it better).
+
+delete: Applied to all main resources to clearly signal endpoints that support DELETE operations. No IANA standard relation explicitly denotes a DELETE action.
+
+
+members: Used in team resources to link to the team members endpoint (e.g., GET /teams/{id}/members). This project-specific relation enables clients to discover and manage team membership.
+
+add_member: Indicates a POST action to add a new team member. No IANA relation exists for this specific domain action.
+
+create: Denotes POST actions to creating new resources. While IANA has "create-form" which could have been used here.
+
+team: Links from a team member back to the parent team. This custom relation aids navigation in the team membership context.
+
+member: Links to an individual team member's details or actions, clarifying relationships in the team context.
+
+projects: Used specifically after deletion to guide clients back to the projects list, providing clear post-action navigation.
+
+### Connectedness
+
+Our API achieves full connectedness through an implementation of HATEOAS principles. This makes sure that the clients can navigate the entire API without previous knowledge of its structure:
+
+Hypermedia Controls: Every resource response includes a _links object with relations like "self," "update," "delete," "collection," and domain-specific links. For example, a project response includes links to related tasks.
+
+Cross-Resource Navigation: The API connects related resources through meaningful links. Projects link to tasks, teams link to members, and team members link back to teams. This creates a network of connections that clients can go through without changing the URLs manually.
+
+Complete Resource Lifecycle: For each resource, the API provides links for the entire lifecycle - creation, retrieval, updating, and deleting. After actions like deleting, responses include links to next steps. 
+
+No Dead Ends: Every endpoint in our API provides navigation options to related resources or actions, ensuring there are no dead ends.
+
+Consistent Link Structure: Links are generated dynamically using Flask's url_for with _external=True, ensuring absolute URLs that work across environments. 
+
+State Transitions: The API has state transition with links. For example, a user can move from viewing a team to managing its members, updating a member's role, and adding new members, all of them guided by hypermedia links.
+
+
+
 
 
 ---
