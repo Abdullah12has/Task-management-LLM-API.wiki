@@ -306,5 +306,5 @@ http://localhost:5000/apidocs/
 |:------: |:----------:|:----------------:|
 |Swagger documentation (users, authentication, teams, projects, tasks and category.)|Muhammad Hassan Sohail|4 hours| 
 |Reviewed and Tested all the documentation + Swagger documentation (team members)|Uswah Batool|4 hours| 
-|||| 
-|||| 
+|Implemented the Hypermedias and Worked on the Hypermedia Design |Syed Abdullah Hassan|5 hours| 
+|Hypermedia Design | Matheo Morin |5 hours| 
