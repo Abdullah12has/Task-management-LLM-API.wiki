@@ -188,15 +188,13 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 
 
-# Flask Web API – Hypermedia Design using JSON
-
 The `application/json` media type was selected for our Flask web API project due to its simplicity, wide support, and alignment with RESTful API design principles. 
 
 For our hypermedia API, JSON enabled us to embed links directly in responses (via the `_links`) without requiring HAL or JSON-LD, making it a natural fit for implementing HATEOAS principles.
 
 ---
 
-## Custom Link Relations
+### Custom Link Relations
 
 We implements several custom link relations that aren't part of the IANA standard registry. These, however show  specific relationships and actions in our project:
 
@@ -218,7 +216,7 @@ We implements several custom link relations that aren't part of the IANA standar
 
 ---
 
-## Connectedness
+### Connectedness
 
 Our API achieves full connectedness through an implementation of HATEOAS principles. This makes sure that the clients can navigate the entire API without previous knowledge of its structure:
 
