@@ -67,48 +67,84 @@ Include a state diagram of your application, with all the application states. Ea
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Users: GET /users
-    Users --> User: GET /users/{id}
-    User --> UpdateUser: PUT /users/{id}
-    UpdateUser --> User
-    User --> [*]: DELETE /users/{id}
-    
-    [*] --> Teams: GET /teams
-    Teams --> Team: GET /teams/{id}
-    Teams --> CreateTeam: POST /teams
-    CreateTeam --> Team
-    Team --> UpdateTeam: PUT /teams/{id}
-    UpdateTeam --> Team
-    Team --> [*]: DELETE /teams/{id}
-    Team --> TeamMembers: GET /teams/{id}/members
-    TeamMembers --> CreateTeamMember: POST /teams/{id}/members
-    CreateTeamMember --> TeamMember
-    TeamMember --> UpdateTeamMember: PUT /teams/{id}/members/{user_id}
-    UpdateTeamMember --> TeamMember
-    TeamMember --> [*]: DELETE /teams/{id}/members/{user_id}
-    
-    [*] --> Projects: GET /projects
-    Projects --> Project: GET /projects/{id}
-    Projects --> CreateProject: POST /projects
-    CreateProject --> Project
-    Project --> UpdateProject: PUT /projects/{id}
-    UpdateProject --> Project
-    Project --> [*]: DELETE /projects/{id}
-    Project --> Tasks: GET /tasks?project_id={id}
-    Tasks --> Task: GET /tasks/{id}
-    
-    [*] --> Tasks: GET /tasks
-    Tasks --> Task: GET /tasks/{id}
-    Tasks --> CreateTask: POST /tasks
-    CreateTask --> Task
-    Task --> UpdateTask: PUT /tasks/{id}
-    UpdateTask --> Task
-    Task --> [*]: DELETE /tasks/{id}
-    
-    %% Optional connections to show better connectedness
-    User --> Teams: GET /users/{id}/teams
-    Task --> Project: GET /projects/{id}
+    [*] --> Unauthenticated
 
+    state Authenticated {
+        [*] --> UserOperations
+        [*] --> TaskOperations
+        [*] --> TeamOperations
+        [*] --> ProjectOperations
+        [*] --> MiscOperations
+        
+        state UserOperations {
+            [*] --> ListUsers : GET /users
+            ListUsers --> ViewUser : GET /users/{user_id}
+            ListUsers --> CreateUser : POST /users
+            CreateUser --> ViewUser
+            ViewUser --> UpdateUser : PUT /users/{user_id}
+            UpdateUser --> ViewUser
+            ViewUser --> DeleteUser : DELETE /users/{user_id}
+            DeleteUser --> ListUsers
+        }
+        
+        state TaskOperations {
+            [*] --> ListTasks : GET /tasks
+            ListTasks --> ViewTask : GET /tasks/{task_id}
+            ListTasks --> CreateTask : POST /tasks
+            CreateTask --> ViewTask
+            ViewTask --> UpdateTask : PUT /tasks/{task_id}
+            UpdateTask --> ViewTask
+            ViewTask --> DeleteTask : DELETE /tasks/{task_id}
+            DeleteTask --> ListTasks
+        }
+        
+        state TeamOperations {
+            [*] --> ListTeams : GET /teams
+            ListTeams --> CreateTeam : POST /teams
+            CreateTeam --> ViewTeam
+            ViewTeam --> UpdateTeam : PUT /teams/{team_id}
+            UpdateTeam --> ViewTeam
+            ViewTeam --> DeleteTeam : DELETE /teams/{team_id}
+            DeleteTeam --> ListTeams
+            
+            state TeamMemberOperations {
+                [*] --> ListMembers : GET /teams/{team_id}
+                ListMembers --> ViewMember : GET /teams/{team_id}/members/{user_id}
+                ListMembers --> AddMember : POST /teams/{team_id}/
+                AddMember --> ViewMember
+                ViewMember --> UpdateMemberRole : PUT /teams/{team_id}/members/{user_id}
+                UpdateMemberRole --> ViewMember
+                ViewMember --> RemoveMember : DELETE /teams/{team_id}/members/{user_id}
+                RemoveMember --> ListMembers
+            }
+            
+            ViewTeam --> TeamMemberOperations : Manage members
+        }
+        
+        state ProjectOperations {
+            [*] --> ListProjects : GET /projects
+            ListProjects --> ViewProject : GET /projects/{project_id}
+            ListProjects --> CreateProject : POST /projects
+            CreateProject --> ViewProject
+            ViewProject --> UpdateProject : PUT /projects/{project_id}
+            UpdateProject --> ViewProject
+            ViewProject --> DeleteProject : DELETE /projects/{project_id}
+            DeleteProject --> ListProjects
+        }
+        
+        state MiscOperations {
+            [*] --> TestOperation : GET /test
+            [*] --> HealthCheck : GET /api/health
+        }
+    }
+
+    state Unauthenticated {
+        [*] --> LoginAttempt : POST /login
+        LoginAttempt --> LoginFailed : Invalid credentials
+        LoginAttempt --> Authenticated : Valid credentials
+        LoginFailed --> LoginAttempt : Retry
+        [*] --> HealthCheck : GET /api/health
+    }
 ```
 
 ---
@@ -305,6 +341,6 @@ http://localhost:5000/apidocs/
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Swagger documentation (users, authentication, teams, projects, tasks and category.)|Muhammad Hassan Sohail|4 hours| 
-|Reviewed and Tested all the documentation + Swagger documentation (team members)|Uswah Batool|4 hours| 
+|Reviewed and Tested all the documentation + Swagger documentation (team members) + State Machine Diagram |Uswah Batool|4 hours| 
 |Implemented the Hypermedias and Worked on the Hypermedia Design |Syed Abdullah Hassan|5 hours| 
 |Hypermedia Design | Matheo Morin |5 hours| 
