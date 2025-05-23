@@ -86,6 +86,84 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 :pencil2: *Draw your diagram here including a discussion of use cases*
 
+Functional requirements:
+
+1. Login:
+> * User can login to the app using their credentials (email and password).
+> * API endpoint: POST /auth/login
+2. Signup:
+> * New users can create an account.
+> * API endpoint: POST /users
+3. View Users:
+> * Description: Allows users to view the list of all users.
+> * API endpoint: GET /users
+4. Update User (Admin Only):
+> * Allows an admin to update a user's information.
+> * API endpoint: PUT /users/:id
+5. Delete User (Admin Only):
+> * Allows an admin to delete a user.
+> * API endpoint: DELETE /users/:id
+6. View Specific User:
+> * Allows users to view the details of a specific user.
+> * API endpoint: GET /users/:id
+7. View All Chat Projects:
+> * Allows users to view the list of all projects.
+> * API endpoint: GET /projects
+8. Create Project:
+> * Allow users to create new project.
+> * API endpoint: POST /projects
+9. Update Projects:
+> * Allows users to update the details of a project.
+> * API endpoint: PUT /projects/:id
+10. Delete Projects:
+> * Allows users to delete a project.
+> * API endpoint: DELETE /projects/:id
+11. View Specific project:
+> * Allows users to view the details of a specific project.
+> * API endpoint: GET /projects/:id
+12. View All Teams:
+> * Allows users to view the list of all teams.
+> * API endpoint: GET /teams
+13. Create Team:
+> * Allows users to create a new team.
+> * API endpoint: POST /teams
+14. Update Team:
+> * Allows users to update the details of a team.
+> * API endpoint: PUT /teams/:id
+15. Delete Team:
+> * Allows users to delete a team.
+> * API endpoint: DELETE /teams/:id
+16. View Specific Team:
+> * Allows users to view the details of a specific team.
+> * API endpoint: GET /teams/:id
+17. Add Member to Team:
+> * Allows users to add a member to a specific team.
+> * API endpoint: POST /teams/:team_id/members
+18. View Team Members:
+> * Allows users to view all members of a specific team.
+> * API endpoint: GET /teams/:team_id/members
+19. Update Team Member Role:
+> * Allows users to update the role of a member within a team.
+> * API endpoint: PUT /teams/:team_id/members/:user_id
+20. Remove Member from Team:
+> * Allows users to remove a member from a team.
+> * API endpoint: DELETE /teams/:team_id/members/:user_id
+21. View All Tasks:
+> * Allows users to view the list of all tasks.
+> * API endpoint: GET /tasks
+22. Create Task:
+> * Allows users to create a new task.
+> * API endpoint: POST /tasks
+23. Update Task:
+> * Allows users to update the details of a task.
+> * API endpoint: PUT /tasks/:id
+24. Delete Task:
+> * Allows users to delete a task.
+> * API endpoint: DELETE /tasks/:id
+25. View Specific Task:
+> * Allows users to view the details of a specific task.
+> * API endpoint: GET /tasks/:id
+![use-case-diagram](wiki_images/use-case-diagram.jpg)
 ---
 
 
