@@ -206,7 +206,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 ---
 
 :pencil2: *Add your diagrams here*
-
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/wireframe.jpg)
 ---
 
 ### Screen workflow
@@ -259,7 +259,13 @@ Draw the screen workflow of your client (which are the possible screens that you
 ---
 
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
-
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/1.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/2.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/3.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/4.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/5.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/6.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/7.jpg)
 ---
 
 
