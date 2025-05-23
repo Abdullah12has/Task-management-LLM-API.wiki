@@ -45,7 +45,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ## Student name
 ---
 
-Uswah Batool
+
 
 :pencil2: *Write the name of the student that wrote this section*
 
@@ -68,13 +68,6 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 :pencil2: *Write here your text*
-1. Advanced Role-Based Access Control (RBAC)
-> Currently, our API only supports two roles: admin and member. In the future, we can add more custom roles such as project_manager, viewer, or developer. Each role can have specific permissions to control access to routes and actions. This will make the system more secure and adaptable for different team structures.
-2. Email Notifications and Webhooks
-> We can add support for email notifications and webhooks, to improve user experience and integration with other tools. Users will receive email alerts when important events happen, such as when a task is assigned to them. Additionally, we can offer webhooks so external systems like Slack or Discord can receive real-time updates.
-3. Activity Logging 
-> We can implement activity logging to track key user actions such as task updates, project modifications, and team changes. This feature will help admins to monitor what actions were done, by whom, and when. It will be useful for both debugging and security purposes.
-
 
 
 ---
@@ -99,8 +92,6 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-Some of our early errors were unclear or resulted in HTTP 500 errors even when it wasn’t a server issue. Now I’ve understood the importance of returning the correct status codes (e.g., 400 for bad requests, 401 for unauthorized access) and providing consistent, helpful error messages. Also, I was new with github so in the start it was difficult for me to work with it. But now I think I can use branches for individual tasks. This can make version control much easier and reduce conflicts.
-
 ## Comments about the project
 <details>
 <summary>
@@ -118,7 +109,6 @@ Comment where you encountered the main difficulties while doing your project wor
 
 :pencil2: *Write here your text*
 
-The main difficulties in the project were designing clean and modular architecture, especially organizing the code between resources, handlers, and schemas without duplicating logic across layers. However, the easiest part was writing the Swagger documentation. It was simple to follow the same syntax for each route, which made documenting the API clear and straightforward.
 ---
 
 ## Comments about the course
