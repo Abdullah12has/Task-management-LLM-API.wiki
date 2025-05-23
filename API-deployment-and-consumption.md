@@ -65,6 +65,27 @@ You must provide a description of the application. You must clarify which are th
 ---
 :pencil2: *Write here your application description*
 
+Overview:
+Our Task Management Web API is designed to help teams and organizations manage their workflow efficiently. It provides an interface to handle users, tasks, teams, team members, and projects. With this API, you can create and assign tasks, organize teams, track project progress, and collaborate effectively
+
+Goals:
+
+* Organized task management: Create, update, and track tasks with priorities and deadlines.
+
+* Project grouping: Group related tasks under projects and monitor overall progress.
+
+* Team collaboration: Assign tasks to users, manage team members, and roles.
+
+* User management: Register, update, and manage users in the system.
+
+Why it’s useful:
+
+* Simple and effective: Easy-to-use API for managing tasks and projects.
+
+* Collaborative: Designed for teams working together on shared goals.
+
+* Structured: Keeps tasks organized within projects and teams.
+
 ---
 
 ### Functional requirements
@@ -163,6 +184,7 @@ Functional requirements:
 25. View Specific Task:
 > * Allows users to view the details of a specific task.
 > * API endpoint: GET /tasks/:id
+
 ![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/use-case-diagram.jpg)
 ---
 
