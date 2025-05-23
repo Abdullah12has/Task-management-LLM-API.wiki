@@ -163,7 +163,7 @@ Functional requirements:
 25. View Specific Task:
 > * Allows users to view the details of a specific task.
 > * API endpoint: GET /tasks/:id
-![use-case-diagram](wiki_images/use-case-diagram.jpg)
+![use-case-diagram](https://github.com/Abdullah12has/Task-management-LLM-API/blob/main/wiki_images/use-case-diagram.jpg)
 ---
 
 
